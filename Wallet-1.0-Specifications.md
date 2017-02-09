@@ -7,7 +7,7 @@ Pour que le marketplace karibou.ch puisse se développer dans d’autre villes, 
 
 > Aujourd'hui pour résoudre ce problème nous utilisons Stripe.com avec la contrainte que tout passe par une carte de crédit (pas de postfinance). 
 
-# Use cases
+# Solution - binding with Stripe Connect
 1. Au moment de la capture d’un paiement, l’utilisateur donne une autorisation `(signé par sa clé privée)` pour que son wallet soit débité du montant total de sa commande. Dès ce moment, une transaction est ouverte `trxId`. 
 1. La sécurité du wallet repose sur les clés public/privé `(aujourd'hui c'est encore un password qui protège la clé privée)`. La clé public permet de lire un compte, et d’accepter la réception d’argent. La clé privé permet de signer un transfert. Celui qui a la clé privé est autorisé au débit du wallet,
 1. La preuve de transfert `trxId` est calculée avec la clé privé du compte source (débit) qui signe les éléments de la source, la destination et du montant (au format base58). `[preuve de débit est signée et enregistré]`

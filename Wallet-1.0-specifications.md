@@ -1,0 +1,17 @@
+# Objectif
+L’objectif est de mettre en place un système pour gérer les trafics de paiement de karibou.ch. Il s’agit de sécuriser tout le trafic de paiement, ce qui implique les transactions de paiement du clients **(a)**, le paiement en 2 étapes (réservation, capture), les remboursements, les comptes commerciaux des boutiques **(b)**, le revenu des cyclistes **(c)**, le revenu des opérateurs d’un HUB **(d)** (AKA «smartcontract») et les transferts dans des comptes bancaires. 
+En effet, au moment de la capture du paiement d’une commande, tous les acteurs concernés par le trafic de paiement doivent voir leur état financier automatiquement mis à jour. Ceci est également vrai si un produit de la commande payé doit être remboursé. Le processus doit être partiellement ou complètement réversible. La question de la sécurité n'est pour l'instant pas centrale, son niveau de protection doit être acceptable et proportionnelle à la taille du réseau karibou.ch.  
+
+# Problems to solve 
+Pour que le marketplace karibou.ch puisse se développer dans d’autre villes, il est fondamental que  l’automatisation du trafic de paiement tende vers le 100 %. Cela permet d’une part d’être conforme avec notre principe de «place de marché», mais surtout d’avoir une procédure réplicable et sécurisé. Aussi, chaque intervenant dans le réseau karibou.ch aura un «wallet» (porte monnaie électronique) propre qui indiquera le montant à disposition, l’ensemble des transactions et l’ensemble des transferts.  
+
+> Aujourd'hui pour résoudre ce problème nous utilisons Stripe.com avec la contrainte que tout passe par une carte de crédit (pas de postfinance). 
+
+# Use cases
+1. Au moment de la capture d’un paiement, l’utilisateur donne une autorisation `(signé par sa clé privée)` pour que son wallet soit débité du montant total de sa commande. Dès ce moment, une transaction est ouverte `trxId`. 
+1. La sécurité du wallet repose sur les clés public/privé `(aujourd'hui c'est encore un password qui protège la clé privée)`. La clé public permet de lire un compte, et d’accepter la réception d’argent. La clé privé permet de signer un transfert. Celui qui a la clé privé est autorisé au débit du wallet,
+1. Lors de cette nouvelle transaction, le montant total débité doit pouvoir être distribué à chacun des acteurs concernés à la réalisation de cette commande (les boutiques, les livreurs, le HUB karibou.ch). Ceci implique un `smartcontract` pour le transfert sur les comptes de destination. `[le smartcontract est créé par celui qui initie le paiement avec 1. une clé privé+public, 2. un montant global, 3. une liste de destinataires]`
+1. A la fin de ce processus, la transaction peut être fermée. En cas d’erreur, la transaction est annulée et les comptes retrouvent leur état d’avant la transaction `[le refund peut être complet ou partiel, ceci implique une information qui permet le rollback ]`  
+1. Après plusieurs jours, un élément de la commande peut être annulé, dans ce cas, une partie de la transaction doit être inversée `[le refund partiel]` 
+1. Le montant d’un wallet peut être également modifié par le biais d’un transfert bancaire au crédit (dans le cadre d’un client) ou au débit (dans le cadre d’une boutique ou un cycliste)
+1. La preuve de transfert `trxId` est calculée avec la clé privé du compte source (débit) qui signe les éléments de la source, la destination et du montant (au format base58). `[preuve de débit est signée et enregistré]`

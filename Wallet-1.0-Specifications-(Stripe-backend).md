@@ -8,10 +8,17 @@ Pour que le marketplace karibou.ch puisse se développer dans d’autre villes, 
 > Aujourd'hui pour résoudre ce problème nous utilisons Stripe.com avec la contrainte que tout passe par une carte de crédit (pas de postfinance). 
 
 # Solution - binding with Stripe Connect
-1. Au moment de la capture d’un paiement, l’utilisateur donne une autorisation `(signé par sa clé privée)` pour que son wallet soit débité du montant total de sa commande. Dès ce moment, une transaction est ouverte `trxId`. 
-1. La sécurité du wallet repose sur les clés public/privé `(aujourd'hui c'est encore un password qui protège la clé privée)`. La clé public permet de lire un compte, et d’accepter la réception d’argent. La clé privé permet de signer un transfert. Celui qui a la clé privé est autorisé au débit du wallet,
-1. La preuve de transfert `trxId` est calculée avec la clé privé du compte source (débit) qui signe les éléments de la source, la destination et du montant (au format base58). `[preuve de débit est signée et enregistré]`
-1. Lors de cette nouvelle transaction, le montant total débité doit pouvoir être distribué à chacun des acteurs concernés à la réalisation de cette commande (les boutiques, les livreurs, le HUB karibou.ch). Ceci implique un `smartcontract` pour le transfert sur les comptes de destination. `[le smartcontract est créé par celui qui initie le paiement avec 1. une clé privé+public, 2. un montant global, 3. une liste de destinataires]`
+`Stripe.com connect` offre une API complète pour gérer les paiements par carte de crédit et les transferts entre karibou.ch et les boutiques.
+
+
+
+1. Un utilisateur peut avoir plusieurs cartes de paiements qu'il utilise dans un wallet, [Saving credit card details](https://stripe.com/docs/charges#saving-credit-card-details-for-later)
+2. Un paiement est toujours effectué en 2 étapes, [`l'autorisation`, et `la capture`](https://stripe.com/docs/charges). Ceci permet de garantir que le client a bien le montant disponible sur son compte et ensuite d'effectuer le paiement effectif une fois que toute la commande a été préparée et livrée 1 jours plus tard. [Auth and capture](https://stripe.com/docs/charges#auth-and-capture)
+
+1. Au moment de la capture d’un paiement, le montant total débité doit pouvoir être distribué à chacun des acteurs concernés à la réalisation de cette commande (les boutiques, les livreurs). Ceci implique une sorte de `smartcontract` pour le transfert sur les comptes de destination. [![charges-transfert](https://stripe.com/img/docs/connect/charges_transfers.png)](https://stripe.com/docs/connect/charges-transfers)
+
 1. A la fin de ce processus, la transaction peut être fermée. En cas d’erreur, la transaction est annulée et les comptes retrouvent leur état d’avant la transaction `[le refund peut être complet ou partiel, ceci implique une information qui permet le rollback ]`  
-1. Après plusieurs jours, un élément de la commande peut être annulé, dans ce cas, une partie de la transaction doit être inversée `[le refund partiel]` 
-1. Le montant d’un wallet peut être également modifié par le biais d’un transfert bancaire au crédit (dans le cadre d’un client) ou au débit (dans le cadre d’une boutique ou un cycliste)
+1. Après plusieurs jours, un élément de la commande peut être annulé, dans ce cas, une partie de la transaction doit être inversée `[le refund partiel]`. Il faut cependant définir un nombre de jours maximum qui autorise ce remboursement, `en effet une fois le montant transféré de Stripe à notre compte bancaire il n'est plus possible d'effectué un refund.`
+1. Chaque wallet doit pouvoir afficher la balance du compte, les transactions (paiements) et les transferts (in/out)
+1. Est-il possible de changer la balance d'un compte stripe (créditer ou débiter) sans utiliser la carte de crédit?
+

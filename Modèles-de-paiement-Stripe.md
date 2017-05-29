@@ -54,7 +54,7 @@ Les refund peuvent être effectués directement depuis l'interface de Stripe. La
 
 # Problème de réservation d'argent
 
-Avec les modèles de paiements Direct/Destination-Charge, un problème se pose. Il faut pourvoir être certain que toutes les charges de la commande pourront arriver à terme avant de les capturer. Sans cela, seule une partie de la commande serait facturée au client.
+Avec les modèles de paiements Direct/Destination-Charge, un problème se pose. Il faut pouvoir être certain que toutes les charges de la commande pourront arriver à terme avant de les capturer. Sans cela, seule une partie de la commande serait facturée au client.
 Pour éviter ce soucis, la solution est la suivante:
 1) Créer toutes les charges de la commande sans les capturer
 2) Vérifier que toutes les charges ont pu être réservées
@@ -63,3 +63,4 @@ Pour éviter ce soucis, la solution est la suivante:
 De cette façon, on est certain que la commande complète sera soit payée soit annulée.
 
 # Fonctions de l'API
+...

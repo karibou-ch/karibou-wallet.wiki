@@ -20,7 +20,7 @@ A la fin de la transaction, **la plateforme est responsable de tout refund** (pa
 [![](https://stripe.com/img/docs/connect/platform_charges.png)](https://stripe.com/docs/connect/destination-charges)
 
 # Fees
-Les fees de Stripe sont récupérés uniquement sur les charges et se montent à 2.9% du montant de la charge + 0.30 CHF dans le cas où une carte de crédit est utilisée. Dans le cas d'utilisation de SEPA, les fees se montent à 1.4% du montant de la charge + 0.25€. Cependant, dans le cas où un paiement SEPA devait ne pas réussir, Stripe chargerait tout de même pour 7€.  Enfin, dans le cas d'un paiement en Bitcoin, les fees se montent à 0.8% de la valeur de la charge pour un maximum de 5$ dans le pire des cas.
+Les fees de Stripe sont récupérés uniquement sur les charges et se montent à 2.9% du montant de la charge + 0.30CHF dans le cas où une carte de crédit est utilisée. Dans le cas d'utilisation de SEPA, les fees se montent à 1.4% du montant de la charge + 0.25€. Cependant, dans le cas où un paiement SEPA devait ne pas réussir, Stripe chargerait tout de même pour 7€.  Enfin, dans le cas d'un paiement en Bitcoin, les fees se montent à 0.8% de la valeur de la charge pour un maximum de 5$ dans le pire des cas.
 
 [Fees CH](https://stripe.com/ch/pricing)
 
@@ -37,6 +37,7 @@ Pour éviter ce soucis, la solution est la suivante:
 1) Créer toutes les charges de la commande sans les capturer
 2) Vérifier que toutes les charges ont pu être réservées
 3) Capturer les charges
+
 De cette façon, on est certain que la commande complète sera soit payée soit annulée.
 
 # Fonctions de l'API

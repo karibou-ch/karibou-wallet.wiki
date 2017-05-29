@@ -24,17 +24,33 @@ Les fees de Stripe sont récupérés uniquement sur les charges capturées et se
 
 [Fees CH](https://stripe.com/ch/pricing)
 
-[Fees US](https://stripe.com/us/pricing)
+[Fees US (Bitcoin, ACH)](https://stripe.com/us/pricing)
 
 # Contraintes
 La source de paiement peut être de n'importe quel type: Carte de crédit, Bitcoin, SEPA, etc...
 La destination du paiement doit être  un compte Stripe, soit Standalone (le revendeur se crée un compte Stripe de son coté et se connecte à la plateforme) ou Custom (la plateforme crée les comptes Stripe des revendeurs et ceux-ci fournissent uniquement les informations de base: nom, prénom, adresse, compte bancaire, etc...)
 
 # Informations de compte
-Une charge non capturée est normalement considérée comme une réservation par les banques, mais peut, dans certains cas, être considérée comme un débit direct.
+### Coté client
+Une charge non capturée est normalement considérée comme une réservation par les banques, mais peut, dans certains cas, être affichée comme un débit direct.
 Après 7 jours une charge non-capturée est automatiquement annulée.
 
 [Capture de charges](https://stripe.com/blog/auth-capture)
+
+Un refund effectué peu de temps après la capture de la charge est considéré comme une annulation de charge, mais si il est effectué après un certain temps, il sera considéré comme un crédit sur le compte. 
+
+[Refund](https://stripe.com/docs/refunds)
+
+### Coté plateforme
+
+Dans le cas de Charge-Direct, seul les fees récupérées par la plateforme sont listées, il n'y a aucune information sur les charges en elles-même ou sur les refund effectués.
+
+Dans le cas de Charge-Destination, toutes les charges sont listées, avec des informations sur la source et la destination.
+![](https://img15.hostingpics.net/pics/588264Capturedu20170529153834.png)
+
+Les refund peuvent être effectués directement depuis l'interface de Stripe. La balance est aussi disponible et permet de se rendre compte facilement de l'état de celle-ci.
+![](https://img15.hostingpics.net/pics/686880Capturedu20170529153743.png)
+
 
 # Problème de réservation d'argent
 

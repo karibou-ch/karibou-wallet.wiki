@@ -30,7 +30,7 @@ Les fees de Stripe sont récupérés uniquement sur les charges capturées et se
 ### Conversion
 Stripe convertit automatiquement les devises si il n'existe pas de compte bancaire dans celle-ci. Cependant, la conversion se fait avec un taux habituellement 2% plus haut que le taux standard.
 
-Par exemple, le client paie 25 euro avec SEPA, 
+Par exemple, le client paie 25 EUR avec sa carte VISA, alors que la plateforme ne possède qu'un compte en CHF. Dans ce cas, il y a besoin d'effectuer une conversion EUR -> CHF. 
 
 [Fees de conversion](https://support.stripe.com/questions/how-does-stripe-handle-currency-conversion)
 
@@ -62,9 +62,24 @@ Les refund peuvent être effectués directement depuis l'interface de Stripe. La
 ![](https://img15.hostingpics.net/pics/686880Capturedu20170529153743.png)
 
 # Types de compte Stripe
+Stripe offre la possibilité de gérer les comptes connectés à la plateforme de plusieurs façon différentes, voici un petit tableau explicatif:
+![](https://img4.hostingpics.net/pics/835599Capturedu20170530155750.png)
+
 ### Standalone
-### Express
-### Custom
+Le compte est créé/géré par l'utilisateur uniquement.
+Celui-ci a la possibilité de connecter son compte à la plateforme et d'accéder à son dashboard Stripe.
+C'est la solution la plus simple pour la plateforme, car elle a juste à autoriser la connexion du compte Stripe, cependant créer un compte Stripe n'est peut-être pas le plus simple pour tout le monde.
+
+### Express (Only US)
+Solution permettant un paiement presque immédiat. En effet, l'utilisateur a juste besoin de renseigner un nombre minimale d'information lors du paiement afin de créer son compte et effectuer des opérations.
+L'utilisateur a accès à une version express du dashboard Stripe.
+
+### Custom (anciennement managed)
+Le compte est créé/géré par la plateforme pour chaque utilisateur ayant besoin d'être connecté.
+L'utilisateur en lui-même n'est pas forcément au courant de l'existence de son compte et n'a pas accès au dashboard Stripe, car il fournit ses coordonnées bancaire qui seront enregistrées dans le compte Stripe custom par la plateforme.
+C'est la solution la plus simple pour l'utilisateur, mais la plus complexe pour la plateforme étant donné qu'elle doit créer un compte pour chaque utilisateur.
+
+[Source comptes](https://stripe.com/docs/connect/accounts)
 
 # Problème de réservation d'argent
 

@@ -28,7 +28,9 @@ Les fees de Stripe sont récupérés uniquement sur les charges capturées et se
 [Fees US (Bitcoin, ACH)](https://stripe.com/us/pricing)
 
 ### Conversion
-Stripe convertit automatiquement les devises si il n'existe pas de compte bancaire dans celle-ci. Cependant, la conversion se fait avec un taux habituellement 2% plus élevé que le taux standard.
+Stripe convertit automatiquement les devises si il n'existe pas de compte bancaire dans celle-ci. Cependant, la conversion se fait avec un taux habituellement 2% plus haut que le taux standard.
+
+Par exemple, le client paie 25 euro avec SEPA, 
 
 [Fees de conversion](https://support.stripe.com/questions/how-does-stripe-handle-currency-conversion)
 

@@ -38,6 +38,8 @@ Par exemple, le client paie 25 euro avec SEPA,
 La source de paiement peut être de n'importe quel type: Carte de crédit, Bitcoin, SEPA, etc...
 La destination du paiement doit être  un compte Stripe, soit Standalone (le revendeur se crée un compte Stripe de son coté et se connecte à la plateforme) ou Custom (la plateforme crée les comptes Stripe des revendeurs et ceux-ci fournissent uniquement les informations de base: nom, prénom, adresse, compte bancaire, etc...)
 
+Les paiements par Bitcoin nécessitent la création d'un compte bancaire en USD, sans cela, impossible des les utiliser.
+
 # Informations de compte
 ### Coté client
 Une charge non capturée est normalement considérée comme une réservation par les banques, mais peut, dans certains cas, être affichée comme un débit direct.
@@ -59,6 +61,10 @@ Dans le cas de Charge-Destination, toutes les charges sont listées, avec des in
 Les refund peuvent être effectués directement depuis l'interface de Stripe. La balance est aussi disponible et permet de se rendre compte facilement de l'état de celle-ci.
 ![](https://img15.hostingpics.net/pics/686880Capturedu20170529153743.png)
 
+# Types de compte Stripe
+### Standalone
+### Express
+### Custom
 
 # Problème de réservation d'argent
 

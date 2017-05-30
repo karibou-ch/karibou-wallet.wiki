@@ -40,6 +40,8 @@ La destination du paiement doit être  un compte Stripe, soit Standalone (le rev
 
 Les paiements par Bitcoin nécessitent la création d'un compte bancaire en USD, sans cela, impossible des les utiliser.
 
+Les paiements par SEPA sont encore en beta fermée. (En attente d'un accès pour effectuer les tests)
+
 # Informations de compte
 ### Coté client
 Une charge non capturée est normalement considérée comme une réservation par les banques, mais peut, dans certains cas, être affichée comme un débit direct.

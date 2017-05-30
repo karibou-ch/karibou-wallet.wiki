@@ -20,11 +20,17 @@ A la fin de la transaction, **la plateforme est responsable de tout refund** (pa
 [![](https://stripe.com/img/docs/connect/platform_charges.png)](https://stripe.com/docs/connect/destination-charges)
 
 # Fees
+### Charges
 Les fees de Stripe sont récupérés uniquement sur les charges capturées et se montent à 2.9% du montant de la charge + 0.30CHF dans le cas où une carte de crédit est utilisée. Dans le cas d'utilisation de SEPA, les fees se montent à 1.4% du montant de la charge + 0.25€. Cependant, dans le cas où un paiement SEPA devait ne pas réussir, Stripe chargerait tout de même pour 7€.  Enfin, dans le cas d'un paiement en Bitcoin, les fees se montent à 0.8% de la valeur de la charge pour un maximum de 5$ (charge > 625$ = 5$ de fees).
 
 [Fees CH](https://stripe.com/ch/pricing)
 
 [Fees US (Bitcoin, ACH)](https://stripe.com/us/pricing)
+
+### Conversion
+Stripe convertit automatiquement les devises si il n'existe pas de compte bancaire dans celle-ci. Cependant, la conversion se fait avec un taux habituellement 2% plus élevé que le taux standard.
+
+[Fees de conversion](https://support.stripe.com/questions/how-does-stripe-handle-currency-conversion)
 
 # Contraintes
 La source de paiement peut être de n'importe quel type: Carte de crédit, Bitcoin, SEPA, etc...

@@ -28,10 +28,9 @@ Les fees de Stripe sont récupérés uniquement sur les charges capturées et se
 [Fees US (Bitcoin, ACH)](https://stripe.com/us/pricing)
 
 ### Conversion
-Stripe convertit automatiquement les devises si il n'existe pas de compte bancaire dans celle-ci. Cependant, la conversion se fait avec un taux habituellement 2% plus haut que le taux standard.
+Stripe convertit automatiquement les devises si il n'existe pas de compte bancaire dans celle-ci. Cependant, la conversion se fait avec un taux habituellement 2% plus bas que le taux standard.
 
-Par exemple, le client paie 25 EUR avec sa carte VISA, alors que la plateforme ne possède qu'un compte en CHF. Dans ce cas, il y a besoin d'effectuer une conversion EUR -> CHF. 
-
+Par exemple, le client paie 25 EUR avec sa carte VISA, alors que la plateforme ne possède qu'un compte en CHF. Dans ce cas, il y a besoin d'effectuer une conversion EUR -> CHF. Le taux de change moyen étant de 1.10, Stripe prend environ 2% dessus ce qui fait un taux à 1.07 . Au final, 25 EUR font 26.75 CHF.
 [Fees de conversion](https://support.stripe.com/questions/how-does-stripe-handle-currency-conversion)
 
 # Contraintes

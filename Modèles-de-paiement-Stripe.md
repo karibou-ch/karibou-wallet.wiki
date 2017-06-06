@@ -94,4 +94,29 @@ Pour éviter ce soucis, la solution est la suivante:
 De cette façon, on est certain que la commande complète sera soit payée soit annulée.
 
 # Fonctions de l'API
-...
+### Charges
+stripe.charges.create();
+params: amount,source,currency,capture,destination{amount, account}
+return: charge_object
+
+stripe.charges.capture();
+params: charge_id
+return: null
+
+stripe.charges.retrieve();
+params: charge_id
+return: charge_object
+
+### Refunds
+stripe.refunds.create();
+params: charge_id, amount, reverse_transfer
+return: refund_object
+
+stripe.refunds.retrieve();
+params: refund_id
+return: refund_object
+
+### Accounts
+stripe.accounts.create();
+params: type, country, email
+return: account_object 

@@ -72,7 +72,7 @@ Le compte est créé/géré par l'utilisateur uniquement.
 Celui-ci a la possibilité de connecter son compte à la plateforme et d'accéder à son dashboard Stripe.
 C'est la solution la plus simple pour la plateforme, car elle a juste à autoriser la connexion du compte Stripe, cependant créer un compte Stripe n'est peut-être pas le plus simple pour tout le monde.
 
-### Express (Only US)
+### Express (USA seulement)
 Solution permettant un paiement presque immédiat. En effet, l'utilisateur a juste besoin de renseigner un nombre minimale d'information lors du paiement afin de créer son compte et effectuer des opérations.
 L'utilisateur a accès à une version express du dashboard Stripe.
 
